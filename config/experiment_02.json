@@ -1,0 +1,231 @@
+{
+  "experiment_id": "experiment_02",
+  "status": "frozen for MIDI 2026 paper 8963 (camera-ready); do not modify",
+  "random_seed": 20261129,
+  "dataset_sizes": {
+    "training": 1000,
+    "validation": 200,
+    "testing": 300
+  },
+  "time": {
+    "duration_s": 240,
+    "sampling_interval_s": 1
+  },
+  "research_area": {
+    "frame": "local east/north/up metres; origin = centre of the 800 m x 640 m study area (geographic anchor withheld)",
+    "perimeter_m": {
+      "x": [
+        -400.0,
+        400.0
+      ],
+      "y": [
+        -320.0,
+        320.0
+      ]
+    },
+    "start_buffer_m": [
+      50.0,
+      300.0
+    ],
+    "notes": "Perimeter of the study area. Trajectories start outside the perimeter at 50-300 m (no sensors there)."
+  },
+  "protected_object": {
+    "id": "Protected_Object_A",
+    "description": "University teaching building (identity and geographic location withheld).",
+    "footprint_local_m": [
+      [
+        -57.368,
+        92.309
+      ],
+      [
+        -51.913,
+        99.728
+      ],
+      [
+        -49.562,
+        102.92
+      ],
+      [
+        -81.497,
+        126.256
+      ],
+      [
+        -95.016,
+        107.859
+      ],
+      [
+        -110.686,
+        119.304
+      ],
+      [
+        -103.733,
+        128.77
+      ],
+      [
+        -95.977,
+        123.097
+      ],
+      [
+        -89.368,
+        132.085
+      ],
+      [
+        -97.504,
+        138.191
+      ],
+      [
+        -104.823,
+        143.352
+      ],
+      [
+        -111.661,
+        134.053
+      ],
+      [
+        -113.604,
+        131.384
+      ],
+      [
+        -115.252,
+        129.159
+      ],
+      [
+        -117.611,
+        130.883
+      ],
+      [
+        -126.88,
+        118.259
+      ],
+      [
+        -90.543,
+        91.72
+      ],
+      [
+        -78.672,
+        107.881
+      ],
+      [
+        -57.368,
+        92.309
+      ]
+    ]
+  },
+  "threat_rule": {
+    "status": "as used in the paper",
+    "near_zone_m": 75.0,
+    "near_zone_max_altitude_m": 80.0,
+    "loiter_zone_m": 150.0,
+    "loiter_min_consecutive_s": 30,
+    "definition": "Threatening if, on the TRUE trajectory, the UAV is within near_zone_m (horizontal distance to the footprint) at altitude <= near_zone_max_altitude_m at any time, OR stays within loiter_zone_m for >= loiter_min_consecutive_s consecutive seconds. Computed from ground truth only."
+  },
+  "kinematics": {
+    "segment_speed_m_s": [
+      1.0,
+      8.0
+    ],
+    "altitude_m": [
+      20.0,
+      150.0
+    ],
+    "position_jitter_m": 0.5,
+    "target_mean_speed_note": "Hover/slow segments bring the flight-average speed toward DEWS Table 1 (about 2-4 m/s)."
+  },
+  "behaviours": [
+    "direct_approach_hover",
+    "recon_orbit",
+    "deceptive_approach",
+    "zigzag_approach",
+    "transit_far",
+    "transit_near_or_high",
+    "approach_and_retreat",
+    "loiter_elsewhere"
+  ],
+  "acoustic_model": {
+    "range_m": 100.0,
+    "sensor_height_m": 0.0,
+    "detection_probability_in_range": 0.9,
+    "false_alarm_probability_per_sensor_per_s": 0.003,
+    "position_estimate": "horizontal centroid of reporting sensors; no altitude; missing when none reports",
+    "confirmation": "neighbour_or_persistence",
+    "confirmation_note": "Report kept only if an overlapping neighbour reports in the same second or the same sensor reported in the previous second (chosen 2026-11-29 to suppress isolated false alarms)."
+  },
+  "observation_conditions": {
+    "O0": {
+      "type": "ideal_track",
+      "description": "Exact 3D track (like RF/RemoteID tracking in DEWS)"
+    },
+    "O1": {
+      "type": "acoustic",
+      "description": "Dense grid, 80 m step, no gaps",
+      "x_positions_m": [
+        -360,
+        -280,
+        -200,
+        -120,
+        -40,
+        40,
+        120,
+        200,
+        280,
+        360
+      ],
+      "y_positions_m": [
+        -280,
+        -200,
+        -120,
+        -40,
+        40,
+        120,
+        200,
+        280
+      ],
+      "missing_sensors": []
+    },
+    "O2": {
+      "type": "acoustic",
+      "description": "Base grid, 160 m step, 3 deliberate gaps away from the object",
+      "x_positions_m": [
+        -320,
+        -160,
+        0,
+        160,
+        320
+      ],
+      "y_positions_m": [
+        -240,
+        -80,
+        80,
+        240
+      ],
+      "missing_sensors": [
+        "N01",
+        "N09",
+        "N20"
+      ]
+    },
+    "O3": {
+      "type": "acoustic",
+      "description": "O2 plus failure of the sensor closest to the object (N12)",
+      "x_positions_m": [
+        -320,
+        -160,
+        0,
+        160,
+        320
+      ],
+      "y_positions_m": [
+        -240,
+        -80,
+        80,
+        240
+      ],
+      "missing_sensors": [
+        "N01",
+        "N09",
+        "N20",
+        "N12"
+      ]
+    }
+  }
+}
